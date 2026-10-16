@@ -1,29 +1,32 @@
 import { useEffect, useState } from 'react';
 import { api } from '../api.js';
 
-const TIME_FORMAT = { weekday: 'short', day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' };
-const formatTime = iso => new Date(iso).toLocaleString('en-AU', TIME_FORMAT);
+const clock = iso => new Date(iso).toLocaleTimeString('en-AU', { hour: 'numeric', minute: '2-digit' });
+const day = iso => new Date(iso).toLocaleDateString('en-AU', { weekday: 'short', day: 'numeric', month: 'short' });
 
 function isLive(booking) {
     const now = Date.now();
     return new Date(booking.startTime) <= now && now < new Date(booking.endTime);
 }
 
-function BookingList({ bookings, roomNames, myId, emptyText }) {
+function Timeline({ bookings, roomNames, myId, emptyText }) {
     if (bookings.length === 0) return <p className="muted">{emptyText}</p>;
     return (
-        <ul className="booking-list">
+        <ul className="timeline">
             {bookings.map(b => (
-                <li key={b.id} className="booking">
+                <li key={b.id} className={`slot ${isLive(b) ? 'live' : ''}`}>
+                    <time dateTime={b.startTime}>
+                        {clock(b.startTime)}
+                        <span>{day(b.startTime)}</span>
+                    </time>
                     <div>
-                        <strong>{b.name}</strong>
-                        <span className="muted"> in {roomNames[b.roomId] ?? 'Unknown room'}</span>
-                    </div>
-                    <div className="muted small">{formatTime(b.startTime)} to {formatTime(b.endTime)}</div>
-                    <div className="tags">
-                        {isLive(b) && <span className="tag live">Live now</span>}
-                        {b.userId === myId && <span className="tag">Host</span>}
-                        {b.userId !== myId && b.invitedUserIds.includes(myId) && <span className="tag">Invited</span>}
+                        <div className="slot-title">{b.name}</div>
+                        <div className="slot-meta">{roomNames[b.roomId] ?? 'Unknown room'}, until {clock(b.endTime)}</div>
+                        <div className="tags">
+                            {isLive(b) && <span className="tag live">Live now</span>}
+                            {b.userId === myId && <span className="tag">Host</span>}
+                            {b.userId !== myId && b.invitedUserIds.includes(myId) && <span className="tag">Invited</span>}
+                        </div>
                     </div>
                 </li>
             ))}
@@ -40,7 +43,6 @@ export default function Bookings() {
 
     async function load() {
         try {
-            // Three requests at once: all upcoming bookings, my bookings and invites, and room names
             const [all, mine, rooms] = await Promise.all([api('/bookings'), api('/invites'), api('/rooms')]);
             setAllBookings(all);
             setMyBookings(mine);
@@ -54,18 +56,20 @@ export default function Bookings() {
     useEffect(() => { load(); }, []);
 
     return (
-        <section className="card">
-            <div className="card-head">
-                <h2>Meetings</h2>
-                <button className="ghost" onClick={load}>Refresh</button>
+        <section className="panel">
+            <div className="panel-head">
+                <h2 className="display">Meetings</h2>
+                <button className="quiet" onClick={load}>Refresh</button>
             </div>
             {error && <p className="error">{error}</p>}
 
-            <h3>My bookings &amp; invites</h3>
-            <BookingList bookings={myBookings} roomNames={roomNames} myId={myId} emptyText="No bookings or invites yet." />
+            <h3>My bookings and invitations</h3>
+            <Timeline bookings={myBookings} roomNames={roomNames} myId={myId}
+                emptyText="Nothing booked yet. Bookings and invitations will show here." />
 
             <h3>All upcoming bookings</h3>
-            <BookingList bookings={allBookings} roomNames={roomNames} myId={myId} emptyText="No upcoming bookings." />
+            <Timeline bookings={allBookings} roomNames={roomNames} myId={myId}
+                emptyText="No upcoming bookings." />
         </section>
     );
 }

@@ -1,19 +1,6 @@
 import { useEffect, useState } from 'react';
-import { GiWhirlwind, GiWaterDrop, GiMountains, GiFire } from 'react-icons/gi';
+import { Link } from 'react-router-dom';
 import { api } from '../api.js';
-
-const ELEMENTS = [
-    { Icon: GiWhirlwind, nation: 'air' },
-    { Icon: GiWaterDrop, nation: 'water' },
-    { Icon: GiMountains, nation: 'earth' },
-    { Icon: GiFire, nation: 'fire' }
-];
-
-// A room always gets the same element, worked out from its name
-function elementFor(name) {
-    const sum = [...name].reduce((total, ch) => total + ch.charCodeAt(0), 0);
-    return ELEMENTS[sum % ELEMENTS.length];
-}
 
 export default function Rooms() {
     const [rooms, setRooms] = useState([]);
@@ -40,7 +27,7 @@ export default function Rooms() {
             setName('');
             loadRooms();
         } catch (err) {
-            setError(err.message);   // e.g. "A room named ... already exists."
+            setError(err.message);
         }
     }
 
@@ -54,32 +41,32 @@ export default function Rooms() {
     }
 
     return (
-        <section className="card">
-            <h2>Rooms</h2>
+        <section className="panel">
+            <div className="panel-head">
+                <h2 className="display">Rooms</h2>
+                <span className="count">{rooms.length}</span>
+            </div>
 
-            <form onSubmit={createRoom}>
+            <form className="create-room" onSubmit={createRoom}>
                 <input placeholder="Room name" value={name} onChange={e => setName(e.target.value)} />
-                <input placeholder="Room service URL" value={targetUrl} onChange={e => setTargetUrl(e.target.value)} />
                 <select value={interfaceType} onChange={e => setInterfaceType(e.target.value)}>
                     <option value="whiteboard">Whiteboard</option>
                     <option value="custom">Custom game</option>
                 </select>
-                <button type="submit">Create room</button>
+                <input className="wide" placeholder="Room service URL" value={targetUrl} onChange={e => setTargetUrl(e.target.value)} />
+                <button type="submit" className="primary">Create room</button>
             </form>
 
             {error && <p className="error">{error}</p>}
 
             <ul className="room-list">
-                {rooms.map(room => {
-                    const { Icon, nation } = elementFor(room.name);
-                    return (
-                        <li key={room.id} className={`room ${nation}`}>
-                            <Icon className="room-icon" />
-                            <span className="room-name">{room.name}</span>
-                            <button className="danger" onClick={() => deleteRoom(room)}>Delete</button>
-                        </li>
-                    );
-                })}
+                {rooms.map(room => (
+                    <li key={room.id} className="room">
+                        <span className="room-name">{room.name}</span>
+                        <Link to={`/door/${room.id}`} className="button quiet">Door screen</Link>
+                        <button className="delete" onClick={() => deleteRoom(room)} aria-label={`Delete ${room.name}`}>Delete</button>
+                    </li>
+                ))}
             </ul>
         </section>
     );

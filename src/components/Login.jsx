@@ -21,12 +21,12 @@ export default function Login({ onLogin }) {
     }
 
     return (
-        <form className="card login" onSubmit={handleSubmit}>
-            <h2>Welcome, traveller</h2>
-            <p className="muted">Log in to book a room at the Jasmine Dragon.</p>
+        <form className="panel login" onSubmit={handleSubmit}>
+            <h2 className="display">Welcome back</h2>
+            <p className="muted">Log in to book a room.</p>
             <input placeholder="Username" value={username} onChange={e => setUsername(e.target.value)} />
             <input type="password" placeholder="Password" value={password} onChange={e => setPassword(e.target.value)} />
-            <button type="submit">Log in</button>
+            <button type="submit" className="primary">Log in</button>
             {error && <p className="error">{error}</p>}
         </form>
     );

@@ -14,10 +14,16 @@ export default function Quote() {
     }, []);
 
     if (!quote) return null;
+
+    // Quotes look like: "text" - Character, Anime
+    const split = quote.lastIndexOf(' - ');
+    const text = split > 0 ? quote.slice(0, split) : quote;
+    const who = split > 0 ? quote.slice(split + 3) : '';
+
     return (
-        <blockquote className="quote">
-            <span className="quote-label">Quote of the day</span>
-            {quote}
-        </blockquote>
+        <figure className="quote">
+            <blockquote>{text}</blockquote>
+            {who && <figcaption>{who}</figcaption>}
+        </figure>
     );
 }
