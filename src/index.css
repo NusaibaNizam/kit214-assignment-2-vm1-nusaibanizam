@@ -197,3 +197,77 @@ button:hover,
 .room.fire .room-icon {
   color: var(--fire);
 }
+
+h3 {
+  font-family: 'Cinzel', serif;
+  font-size: 1rem;
+  margin: 18px 0 8px;
+}
+
+.card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.card-head h2 {
+  margin: 0;
+}
+
+.booking-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 8px;
+}
+
+.booking {
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: #fff;
+  border: 1px solid var(--line);
+}
+
+.small {
+  font-size: 0.85rem;
+  margin-top: 2px;
+}
+
+.tags {
+  display: flex;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.tag {
+  font-size: 0.75rem;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #f1e4cc;
+  color: var(--gold);
+  font-weight: 600;
+}
+
+.tag.live {
+  background: var(--earth);
+  color: #fff;
+}
+
+.quote {
+  margin: 16px 0 0;
+  padding: 14px 18px;
+  border-left: 4px solid var(--gold);
+  background: var(--paper);
+  border-radius: 0 10px 10px 0;
+  font-style: italic;
+}
+
+.quote-label {
+  display: block;
+  font-style: normal;
+  font-family: 'Cinzel', serif;
+  font-size: 0.8rem;
+  color: var(--gold);
+  margin-bottom: 4px;
+}

@@ -13,6 +13,7 @@ export default function Login({ onLogin }) {
             const data = await api('/login', { method: 'POST', body: { username, password } });
             localStorage.setItem('token', data.token);
             localStorage.setItem('username', data.username);
+            localStorage.setItem('userId', data.userId);
             onLogin(data.username);
         } catch (err) {
             setError(err.message);
