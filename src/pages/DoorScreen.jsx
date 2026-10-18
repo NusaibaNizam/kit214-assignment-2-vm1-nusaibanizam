@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { api } from '../api.js';
 import Scenery from '../components/Scenery.jsx';
+import BookQr from '../components/BookQr.jsx';
 
 const clock = d => new Date(d).toLocaleTimeString('en-AU', { hour: 'numeric', minute: '2-digit' });
 
@@ -70,6 +71,8 @@ export default function DoorScreen() {
                 {error && <p className="error">{error}</p>}
             </main>
 
+
+            <BookQr roomId={roomId} roomName={room?.name} />
             <footer className="door-next">
                 <span>{next ? <>Next: <strong>{next.name}</strong>, {when(next.startTime)}</> : 'No upcoming meetings'}</span>
                 <Link to="/" className="door-back">Back to bookings</Link>

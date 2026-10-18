@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import { api } from '../api.js';
 
 // Current local time in the format a datetime-local input expects
@@ -61,6 +61,7 @@ export default function Rooms({ onChange }) {
     const [interfaceType, setInterfaceType] = useState('whiteboard');
     const [bookingRoomId, setBookingRoomId] = useState(null);
     const [error, setError] = useState('');
+    const [searchParams, setSearchParams] = useSearchParams();
     const [notice, setNotice] = useState('');
 
     async function loadRooms() {
@@ -73,6 +74,16 @@ export default function Rooms({ onChange }) {
     }
 
     useEffect(() => { loadRooms(); }, []);
+
+    // Opened from a door screen QR code (/?book=roomId): open that room's booking form
+    useEffect(() => {
+        const wanted = searchParams.get('book');
+        const room = rooms.find(r => String(r.id) === wanted);
+        if (!room) return;
+        setBookingRoomId(room.id);
+        setSearchParams({}, { replace: true });   // tidy the URL
+        document.getElementById(`room-${room.id}`)?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }, [rooms, searchParams]);
 
     async function createRoom(event) {
         event.preventDefault();
@@ -135,7 +146,7 @@ export default function Rooms({ onChange }) {
 
             <ul className="room-list">
                 {rooms.map(room => (
-                    <li key={room.id} className="room">
+                    <li key={room.id} id={`room-${room.id}`} className="room">
                         <div className="room-row">
                             <span className="room-name">{room.name}</span>
                             <button className="quiet" onClick={() => setBookingRoomId(bookingRoomId === room.id ? null : room.id)}>Book</button>
