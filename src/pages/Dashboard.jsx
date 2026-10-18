@@ -8,6 +8,7 @@ import Scenery from '../components/Scenery.jsx';
 
 export default function Dashboard() {
     const [user, setUser] = useState(() => localStorage.getItem('username'));
+    const [refreshKey, setRefreshKey] = useState(0);
 
     function logout() {
         localStorage.removeItem('token');
@@ -50,8 +51,8 @@ export default function Dashboard() {
 
             {user ? (
                 <main className="layout">
-                    <Rooms />
-                    <Bookings />
+                    <Rooms onChange={() => setRefreshKey(k => k + 1)} />
+                    <Bookings refreshKey={refreshKey} />
                 </main>
             ) : (
                 <Login onLogin={setUser} />

@@ -251,15 +251,18 @@ a:focus-visible {
 }
 
 .room {
-  display: flex;
-  align-items: center;
-  gap: 8px;
   padding: 12px 4px;
   border-top: 1px solid var(--line);
 }
 
 .room:first-child {
   border-top: none;
+}
+
+.room-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
 }
 
 .room-name {
@@ -504,4 +507,44 @@ a:focus-visible {
 
 .login p {
   margin: 0;
+}
+
+.panel-head .count {
+  margin-left: 6px;
+  font-family: 'Manrope', sans-serif;
+  font-size: 1rem;
+  letter-spacing: 0;
+}
+
+.book-form {
+  display: grid;
+  grid-template-columns: 1fr 1fr 120px;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.book-form .actions {
+  grid-column: 1 / -1;
+  display: flex;
+  gap: 8px;
+}
+
+.book-form .error {
+  grid-column: 1 / -1;
+  margin: 0;
+}
+
+@media (max-width: 600px) {
+  .book-form {
+    grid-template-columns: 1fr;
+  }
+}
+
+.notice {
+  margin: 12px 0 0;
+  padding: 10px 12px;
+  border: 1px solid rgba(63, 138, 79, 0.35);
+  border-radius: 10px;
+  background: rgba(63, 138, 79, 0.1);
+  color: #2b6b3a;
 }

@@ -34,7 +34,7 @@ function Timeline({ bookings, roomNames, myId, emptyText }) {
     );
 }
 
-export default function Bookings() {
+export default function Bookings({ refreshKey }) {
     const [allBookings, setAllBookings] = useState([]);
     const [myBookings, setMyBookings] = useState([]);
     const [roomNames, setRoomNames] = useState({});
@@ -53,7 +53,7 @@ export default function Bookings() {
         }
     }
 
-    useEffect(() => { load(); }, []);
+    useEffect(() => { load(); }, [refreshKey]);
 
     return (
         <section className="panel">
